@@ -1,0 +1,2 @@
+tailwind.config={theme:{extend:{fontFamily:{sans:['Lato','system-ui','sans-serif']},
+colors:{brand:{DEFAULT:'#E42313',dark:'#B61C0F',press:'#89150B',soft:'#FCE7E5'},ink:'#101828',mute:'#667085',mist:'#F9FAFB'}}}};

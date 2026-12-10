@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodata | Replika Latihan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="tailwind-config.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+<div id="site-header"></div>
+
+<main class="mx-auto max-w-[1700px] px-3 py-6 lg:px-14 lg:py-10">
+ <section class="rounded-3xl bg-gradient-to-br from-gray-800 to-brand-dark px-6 py-10 text-white lg:px-14 lg:py-16">
+  <p class="mb-2 text-base lg:text-2xl"><span class="text-brand">#</span>Biodata</p>
+  <h1 class="text-4xl font-black leading-tight lg:text-7xl">About Me</h1>
+  <p class="mt-4 max-w-xl text-gray-200">A short introduction to the student behind this project.</p>
+ </section>
+
+ <section class="mt-8 grid gap-6 lg:grid-cols-[1fr_2fr]" aria-label="Personal information">
+  <div class="overflow-hidden rounded-3xl bg-mist">
+   <div class="aspect-[3/4] w-full bg-gradient-to-br from-gray-700 to-brand-dark">
+    <img src="images/foto-saya.jpg" alt="Photo of Friendly Harold Panjaitan" class="h-full w-full object-cover object-top" onerror="this.style.display='none'">
+   </div>
+   <div class="p-5">
+    <h2 class="text-2xl font-black">Friendly Harold Panjaitan</h2>
+    <p class="text-mute">Informatics Engineering student</p>
+   </div>
+  </div>
+
+  <div class="flex flex-col gap-6">
+   <div class="rounded-3xl bg-mist p-5 sm:p-8">
+    <h2 class="mb-5 text-2xl font-black lg:text-3xl">Personal Information</h2>
+    <dl class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+     <div><dt class="text-sm font-bold text-mute">Name</dt><dd class="text-lg font-bold">Friendly Harold Panjaitan</dd></div>
+     <div><dt class="text-sm font-bold text-mute">Student ID (NIM)</dt><dd class="text-lg font-bold">2581027</dd></div>
+     <div><dt class="text-sm font-bold text-mute">Faculty</dt><dd class="text-lg font-bold">Faculty of Information Technology</dd></div>
+     <div><dt class="text-sm font-bold text-mute">Study Program</dt><dd class="text-lg font-bold">Informatics Engineering</dd></div>
+     <div class="sm:col-span-2"><dt class="text-sm font-bold text-mute">Hobbies</dt><dd class="mt-1 flex flex-wrap gap-2"><span class="rounded-3xl bg-brand-soft px-4 py-1 font-bold text-brand">Badminton</span></dd></div>
+    </dl>
+   </div>
+
+   <div class="rounded-3xl bg-mist p-5 sm:p-8">
+    <h2 class="mb-5 text-2xl font-black lg:text-3xl">Skills</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+     <article class="rounded-2xl bg-white p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+      <h3 class="text-lg font-black">Web Development <span class="text-brand">&middot; Basic</span></h3>
+      <p class="mt-2 leading-relaxed text-mute">Basic knowledge of web development using HTML, CSS, and JavaScript.</p>
+     </article>
+     <article class="rounded-2xl bg-white p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+      <h3 class="text-lg font-black">Java Programming <span class="text-brand">&middot; Basic</span></h3>
+      <p class="mt-2 leading-relaxed text-mute">Understanding of Java fundamentals, including variables, data types, conditional statements, loops, and methods.</p>
+     </article>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="mt-6 rounded-3xl bg-[#1D1D1B] p-6 text-white sm:p-10" aria-labelledby="testi">
+  <h2 id="testi" class="text-2xl font-black lg:text-3xl">Testimonial</h2>
+  <p class="mt-1 text-sm text-gray-400">My experience in the Web 1 class</p>
+  <blockquote class="mt-6 max-w-3xl border-l-4 border-brand pl-5 text-lg leading-8 text-gray-100">
+   Looking back on my Web 1 class, I regret not following the lessons properly. Because of that, I struggled at the end of the semester to finish my exam, my final project, and my other assignments. I hope I can care more about my future than about short-term pleasures, and be a more disciplined student from now on.
+  </blockquote>
+ </section>
+</main>
+<div id="site-footer"></div>
+<div id="site-float"></div>
+<script src="site.js"></script>
+</body>
+</html>

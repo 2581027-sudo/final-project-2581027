@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posts | Replika Latihan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="tailwind-config.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+<div id="site-header"></div>
+
+<main class="mx-auto max-w-[1700px] px-3 py-6 lg:px-14 lg:py-10">
+ <section class="rounded-3xl bg-gradient-to-br from-gray-800 to-brand-dark px-6 py-10 text-white lg:px-14 lg:py-16">
+  <p class="mb-2 text-base lg:text-2xl"><span class="text-brand">#</span>Posts</p>
+  <h1 class="text-4xl font-black leading-tight lg:text-7xl">Data from an API</h1>
+  <p class="mt-4 max-w-xl break-words text-gray-200">This page fetches one post from <span id="endpoint" class="font-bold"></span> using the Fetch API.</p>
+ </section>
+
+ <section class="mx-auto mt-8 max-w-3xl" aria-live="polite">
+  <div id="state"></div>
+ </section>
+</main>
+<div id="site-footer"></div>
+<div id="site-float"></div>
+<script src="site.js"></script>
+<script>
+(function(){
+ const NIM='2581027';
+ let id=parseInt(NIM.slice(-2),10);if(id===0)id=100;
+ const url='https://jsonplaceholder.typicode.com/posts/'+id;
+ const state=document.getElementById('state');
+ document.getElementById('endpoint').textContent=url;
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function loading(){state.innerHTML='<div class="flex items-center gap-4 rounded-3xl bg-mist p-6 text-mute"><span class="h-6 w-6 animate-spin rounded-full border-4 border-gray-300 border-t-brand"></span><p class="font-bold">Loading post '+id+'...</p></div>'}
+ function fail(msg){
+  state.innerHTML='<div class="rounded-3xl border border-red-300 bg-red-50 p-6 text-red-700" role="alert"><p class="font-black">Could not load the post.</p><p class="mt-1 text-sm">'+esc(msg)+'</p><button id="retry" class="btn-r mt-4">Try again</button></div>';
+  document.getElementById('retry').onclick=load;
+ }
+ function render(p){
+  state.innerHTML='<article class="rounded-3xl bg-mist p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-8">'
+   +'<span class="inline-block rounded-3xl bg-brand-soft px-4 py-1 text-sm font-black text-brand">Post ID: '+esc(p.id)+'</span>'
+   +'<h2 class="mt-4 text-2xl font-black leading-snug first-letter:uppercase lg:text-3xl"><span class="block text-sm font-bold text-mute">Title</span>'+esc(p.title)+'</h2>'
+   +'<div class="mt-6 border-t border-gray-200 pt-6"><span class="block text-sm font-bold text-mute">Body</span><p class="mt-1 whitespace-pre-line text-lg leading-8 first-letter:uppercase">'+esc(p.body)+'</p></div>'
+   +'</article>';
+ }
+ async function load(){
+  loading();
+  try{
+   const res=await fetch(url);
+   if(!res.ok)throw new Error('The server answered with status '+res.status+'.');
+   const p=await res.json();
+   if(!p||p.id===undefined||!p.title)throw new Error('No post was returned for ID '+id+'.');
+   render(p);
+  }catch(err){fail(err&&err.message?err.message:'Please check your internet connection and try again.')}
+ }
+ load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Page | Replika Latihan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="tailwind-config.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+<div id="site-header"></div>
+
+<main class="mx-auto max-w-[1700px] px-3 py-6 lg:px-14 lg:py-10">
+ <section class="rounded-3xl bg-gradient-to-br from-gray-800 to-brand-dark px-6 py-10 text-white lg:px-14 lg:py-16">
+  <p class="mb-2 text-base lg:text-2xl"><span class="text-brand">#</span>FreePage</p>
+  <h1 class="text-4xl font-black leading-tight lg:text-7xl">My Hobby: Badminton</h1>
+  <p class="mt-4 max-w-xl text-gray-200">A quick guide to the sport I enjoy, plus a scoreboard you can use for a real match.</p>
+ </section>
+
+ <section class="mt-8" aria-labelledby="facts">
+  <h2 id="facts" class="mb-4 text-2xl font-black lg:text-4xl">Quick Facts</h2>
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+   <div class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><p class="text-4xl font-black text-brand">21</p><p class="mt-1 text-mute">points win a game (win by 2, max 30)</p></div>
+   <div class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><p class="text-4xl font-black text-brand">3</p><p class="mt-1 text-mute">games at most, first to win 2</p></div>
+   <div class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><p class="text-4xl font-black text-brand">13.4 m</p><p class="mt-1 text-mute">court length</p></div>
+   <div class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><p class="text-4xl font-black text-brand">1.55 m</p><p class="mt-1 text-mute">net height at the posts</p></div>
+  </div>
+ </section>
+
+ <section class="mt-10" aria-labelledby="tech">
+  <h2 id="tech" class="mb-4 text-2xl font-black lg:text-4xl">Basic Shots</h2>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Serve</h3><p class="mt-2 text-mute">Every rally starts here. The shuttle is hit diagonally into the opponent&rsquo;s service court.</p></article>
+   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Clear</h3><p class="mt-2 text-mute">A high shot to the back of the court that gives you time to recover.</p></article>
+   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Drop Shot</h3><p class="mt-2 text-mute">A soft shot that falls just over the net and pulls the opponent forward.</p></article>
+   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Net Shot</h3><p class="mt-2 text-mute">A gentle shot played close to the net so the shuttle tumbles over.</p></article>
+   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Smash</h3><p class="mt-2 text-mute">A powerful, steep downward hit used to finish the rally.</p></article>
+  </div>
+ </section>
+
+ <section class="mt-10 rounded-3xl bg-[#1D1D1B] p-5 text-white sm:p-8" aria-labelledby="sb">
+  <h2 id="sb" class="text-2xl font-black lg:text-4xl">Match Scoreboard</h2>
+  <p class="mt-1 text-gray-400">Rally scoring: first to 21 with a 2-point lead, or 30. Best of 3 games.</p>
+  <p id="msg" role="status" class="mt-4 min-h-[1.5rem] font-bold text-brand"></p>
+  <div class="mt-4 grid grid-cols-2 gap-4">
+   <div class="rounded-3xl bg-white/10 p-4 text-center sm:p-6">
+    <p class="text-sm font-bold text-gray-300">Player A</p>
+    <p id="pa" class="my-2 text-6xl font-black sm:text-8xl">0</p>
+    <p class="text-sm text-gray-300">Games won: <b id="ga">0</b></p>
+    <button id="addA" class="btn-r mt-4 !h-12 w-full font-bold">+1 point</button>
+   </div>
+   <div class="rounded-3xl bg-white/10 p-4 text-center sm:p-6">
+    <p class="text-sm font-bold text-gray-300">Player B</p>
+    <p id="pb" class="my-2 text-6xl font-black sm:text-8xl">0</p>
+    <p class="text-sm text-gray-300">Games won: <b id="gb">0</b></p>
+    <button id="addB" class="btn-r mt-4 !h-12 w-full font-bold">+1 point</button>
+   </div>
+  </div>
+  <div class="mt-4 flex flex-wrap gap-3">
+   <button id="undo" class="rounded-2xl border border-gray-500 px-5 py-3 text-sm font-bold transition duration-200 hover:bg-white/10 active:scale-95">Undo</button>
+   <button id="next" class="hidden rounded-2xl bg-white px-5 py-3 text-sm font-bold text-ink transition duration-200 hover:bg-gray-200 active:scale-95">Next game</button>
+   <button id="reset" class="rounded-2xl border border-gray-500 px-5 py-3 text-sm font-bold transition duration-200 hover:bg-white/10 active:scale-95">Reset match</button>
+  </div>
+ </section>
+</main>
+<div id="site-footer"></div>
+<div id="site-float"></div>
+<script src="site.js"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ let a=0,b=0,ga=0,gb=0,hist=[],done=false,matchOver=false;
+ const lead=()=>((a>=21||b>=21)&&Math.abs(a-b)>=2)||a===30||b===30;
+ function draw(){
+  $('pa').textContent=a;$('pb').textContent=b;$('ga').textContent=ga;$('gb').textContent=gb;
+  $('next').classList.toggle('hidden',!(done&&!matchOver));
+  $('addA').disabled=$('addB').disabled=done;
+  [$('addA'),$('addB')].forEach(x=>x.classList.toggle('opacity-50',done));
+ }
+ function add(who){
+  if(done)return;
+  hist.push([a,b]);who==='A'?a++:b++;
+  if(lead()){
+   done=true;const w=a>b?'A':'B';w==='A'?ga++:gb++;
+   if(ga===2||gb===2){matchOver=true;$('msg').textContent='Player '+w+' wins the match '+ga+' - '+gb+'!'}
+   else $('msg').textContent='Player '+w+' wins this game ('+a+' - '+b+').';
+  }else if(a===20&&b===20)$('msg').textContent='Deuce: a 2-point lead is needed (max 30).';
+  else $('msg').textContent='';
+  draw();
+ }
+ $('addA').onclick=()=>add('A');$('addB').onclick=()=>add('B');
+ $('undo').onclick=()=>{
+  if(done){const w=a>b?'A':'B';w==='A'?ga--:gb--;done=false;matchOver=false}
+  const p=hist.pop();if(p){a=p[0];b=p[1]}$('msg').textContent='';draw();
+ };
+ $('next').onclick=()=>{a=b=0;hist=[];done=false;$('msg').textContent='';draw()};
+ $('reset').onclick=()=>{a=b=ga=gb=0;hist=[];done=false;matchOver=false;$('msg').textContent='';draw()};
+ draw();
+})();
+</script>
+</body>
+</html>

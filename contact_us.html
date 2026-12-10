@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Replika Latihan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="tailwind-config.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="bg-white font-sans text-ink antialiased">
+<div id="site-header"></div>
+
+<main class="mx-auto max-w-[1700px] px-3 py-6 lg:px-14 lg:py-10">
+ <section class="rounded-3xl bg-gradient-to-br from-gray-800 to-brand-dark px-6 py-10 text-white lg:px-14 lg:py-16">
+  <p class="mb-2 text-base lg:text-2xl"><span class="text-brand">#</span>ContactUs</p>
+  <h1 class="text-4xl font-black leading-tight lg:text-7xl">Student Registration</h1>
+  <p class="mt-4 max-w-xl text-gray-200">Fill in the form below. This is a demonstration form: use fictional sample data. Nothing you type is sent or stored.</p>
+ </section>
+
+ <section class="mx-auto mt-8 max-w-3xl rounded-3xl bg-mist p-5 sm:p-8" aria-labelledby="form-title">
+  <h2 id="form-title" class="mb-6 text-2xl font-black lg:text-3xl">Registration Form</h2>
+  <div id="summary" role="alert" class="mb-6 hidden rounded-2xl border border-red-300 bg-red-50 p-4 text-sm font-bold text-red-700"></div>
+  <div id="success" role="status" class="mb-6 hidden rounded-2xl border border-green-300 bg-green-50 p-4 text-sm font-bold text-green-700"></div>
+
+  <form id="regForm" novalidate class="grid gap-5 sm:grid-cols-2">
+   <div>
+    <label for="fullName" class="mb-1 block text-sm font-bold">Full Name</label>
+    <input id="fullName" name="fullName" type="text" autocomplete="off" placeholder="e.g. Budi Santoso" class="fld">
+    <p class="err" data-err="fullName"></p>
+   </div>
+   <div>
+    <label for="nim" class="mb-1 block text-sm font-bold">Student ID (NIM)</label>
+    <input id="nim" name="nim" type="text" autocomplete="off" placeholder="e.g. 1234567" class="fld">
+    <p class="err" data-err="nim"></p>
+   </div>
+   <div>
+    <label for="email" class="mb-1 block text-sm font-bold">Email Address</label>
+    <input id="email" name="email" type="email" autocomplete="off" placeholder="name@example.com" class="fld">
+    <p class="err" data-err="email"></p>
+   </div>
+   <div>
+    <label for="faculty" class="mb-1 block text-sm font-bold">Faculty / Major</label>
+    <select id="faculty" name="faculty" class="fld">
+     <option value="">Select faculty / major</option>
+     <option>Informatics Engineering</option>
+     <option>Information Systems</option>
+     <option>Management</option>
+     <option>Accounting</option>
+     <option>Civil Engineering</option>
+     <option>Other</option>
+    </select>
+    <p class="err" data-err="faculty"></p>
+   </div>
+   <div>
+    <label for="dob" class="mb-1 block text-sm font-bold">Date of Birth</label>
+    <input id="dob" name="dob" type="date" class="fld">
+    <p class="err" data-err="dob"></p>
+   </div>
+   <fieldset>
+    <legend class="mb-1 block text-sm font-bold">Gender</legend>
+    <div class="flex h-12 items-center gap-6">
+     <label class="flex cursor-pointer items-center gap-2"><input type="radio" name="gender" value="Male" class="h-5 w-5 accent-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-soft"> Male</label>
+     <label class="flex cursor-pointer items-center gap-2"><input type="radio" name="gender" value="Female" class="h-5 w-5 accent-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-soft"> Female</label>
+    </div>
+    <p class="err" data-err="gender"></p>
+   </fieldset>
+   <div class="sm:col-span-2">
+    <label for="phone" class="mb-1 block text-sm font-bold">Phone Number</label>
+    <input id="phone" name="phone" type="text" inputmode="numeric" autocomplete="off" placeholder="digits only, at least 10" class="fld">
+    <p class="err" data-err="phone"></p>
+   </div>
+   <div class="sm:col-span-2">
+    <label for="address" class="mb-1 block text-sm font-bold">Address</label>
+    <textarea id="address" name="address" rows="4" placeholder="Street, city, province" class="fld !h-auto py-3"></textarea>
+    <p class="err" data-err="address"></p>
+   </div>
+   <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
+    <button type="submit" class="btn-r !h-12 w-full font-bold sm:w-auto sm:px-10">Submit</button>
+    <button type="reset" id="resetBtn" class="ab !h-12 !w-full rounded-2xl font-bold sm:!w-auto sm:px-8">Clear</button>
+   </div>
+  </form>
+ </section>
+</main>
+<style>
+.fld{width:100%;height:48px;border:1px solid #D0D5DD;border-radius:1rem;background:#fff;padding:0 16px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld:hover{border-color:#98A2B3}
+.fld:focus{border-color:#E42313;box-shadow:0 0 0 4px #FCE7E5}
+.fld.bad{border-color:#DC2626}.fld.bad:focus{box-shadow:0 0 0 4px #FEE2E2}
+.err{min-height:1.25rem;margin-top:.25rem;font-size:.875rem;font-weight:700;color:#DC2626}
+</style>
+<div id="site-footer"></div>
+<div id="site-float"></div>
+<script src="site.js"></script>
+<script>
+(function(){
+ const form=document.getElementById('regForm'),summary=document.getElementById('summary'),success=document.getElementById('success');
+ const rules={
+  fullName:v=>v.trim()?'':'Full name is required.',
+  nim:v=>v.trim()?'':'Student ID (NIM) is required.',
+  email:v=>!v.trim()?'Email address is required.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Enter a valid email address, e.g. name@example.com.',
+  faculty:v=>v?'':'Please choose a faculty / major.',
+  dob:v=>!v?'Date of birth is required.':new Date(v)>new Date()?'Date of birth cannot be in the future.':'',
+  gender:v=>v?'':'Please select a gender.',
+  phone:v=>{v=v.trim();return !v?'Phone number is required.':!/^\d+$/.test(v)?'Phone number may contain digits only (0-9).':v.length<10?'Phone number must be at least 10 digits.':v.length>15?'Phone number must be at most 15 digits.':''},
+  address:v=>v.trim()?'':'Address is required.'
+ };
+ const val=n=>n==='gender'?(form.querySelector('input[name="gender"]:checked')||{}).value||'':form.elements[n].value;
+ function show(n,msg){
+  form.querySelector('[data-err="'+n+'"]').textContent=msg;
+  if(n!=='gender'){const el=form.elements[n];el.classList.toggle('bad',!!msg);el.setAttribute('aria-invalid',msg?'true':'false')}
+ }
+ const check=n=>{const m=rules[n](val(n));show(n,m);return m};
+ Object.keys(rules).forEach(n=>{
+  if(n==='gender')form.querySelectorAll('input[name="gender"]').forEach(r=>r.addEventListener('change',()=>check(n)));
+  else{const el=form.elements[n];el.addEventListener('blur',()=>check(n));el.addEventListener('input',()=>{if(el.classList.contains('bad'))check(n)})}
+ });
+ function clearAll(){Object.keys(rules).forEach(n=>show(n,''));summary.classList.add('hidden')}
+ form.addEventListener('submit',e=>{
+  e.preventDefault();success.classList.add('hidden');
+  const bad=Object.keys(rules).filter(n=>check(n));
+  if(bad.length){
+   summary.textContent='Please correct '+bad.length+' field'+(bad.length>1?'s':'')+' before submitting. Fields with problems are marked below.';
+   summary.classList.remove('hidden');
+   const first=bad[0]==='gender'?form.querySelector('input[name="gender"]'):form.elements[bad[0]];first.focus();
+   return;
+  }
+  form.reset();clearAll();
+  success.textContent='Validation successful\u2014this is a demonstration form. No data was sent or stored.';
+  success.classList.remove('hidden');success.scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ form.addEventListener('reset',()=>{clearAll();success.classList.add('hidden')});
+})();
+</script>
+</body>
+</html>

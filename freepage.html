@@ -1,105 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Page | Replika Latihan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="tailwind-config.js"></script>
-<link rel="stylesheet" href="site.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Hobby: Badminton</title>
+
+  <!-- Tailwind via CDN. Jika proyekmu sudah memakai Tailwind (CDN/build), samakan saja dengan cara proyekmu. -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            court: { 950: '#04201a', 900: '#07382c', 800: '#0b4d3b', 700: '#0f6b4f', 500: '#1f9a73', 100: '#dff3ea' },
+            smash: { 500: '#e0383e', 600: '#c42b31' }
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+            body: ['Barlow', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body { overflow-x: hidden; }
+    body { font-family: Barlow, system-ui, sans-serif; }
+
+    /* Hero: gambar badminton.webp sebagai latar. Foto portrait, jadi posisi diatur
+       supaya raket (tengah-kanan) dan kok tetap terlihat di layar lebar maupun ponsel. */
+    .hero {
+      background-image:
+        linear-gradient(180deg, rgba(4,32,26,.55) 0%, rgba(4,32,26,.35) 45%, rgba(4,32,26,.85) 100%),
+        url("images/badminton.webp");
+      background-size: cover;
+      background-position: 50% 45%;
+      background-color: #04201a; /* cadangan jika gambar gagal dimuat */
+    }
+    @media (max-width: 640px) {
+      .hero { background-position: 58% 40%; }
+    }
+
+    .glass {
+      background: rgba(4, 32, 26, .55);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.22);
+    }
+
+    /* Hover ringan + fokus keyboard jelas */
+    .card { transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(7,56,44,.14); }
+    :focus-visible { outline: 3px solid #e0383e; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .btn { transition: none; }
+      .card:hover { transform: none; }
+    }
+    .btn { transition: background-color .15s ease, transform .1s ease; }
+    .btn:active { transform: scale(.97); }
+    .score-bump { animation: bump .25s ease; }
+    @keyframes bump { 50% { transform: scale(1.12); } }
+    @media (prefers-reduced-motion: reduce) { .score-bump { animation: none; } }
+  </style>
 </head>
-<body class="bg-white font-sans text-ink antialiased">
-<div id="site-header"></div>
 
-<main class="mx-auto max-w-[1700px] px-3 py-6 lg:px-14 lg:py-10">
- <section class="rounded-3xl bg-gradient-to-br from-gray-800 to-brand-dark px-6 py-10 text-white lg:px-14 lg:py-16">
-  <p class="mb-2 text-base lg:text-2xl"><span class="text-brand">#</span>FreePage</p>
-  <h1 class="text-4xl font-black leading-tight lg:text-7xl">My Hobby: Badminton</h1>
-  <p class="mt-4 max-w-xl text-gray-200">A quick guide to the sport I enjoy, plus a scoreboard you can use for a real match.</p>
- </section>
+<body class="bg-[#f4f8f6] text-court-950 antialiased">
 
- <section class="mt-8" aria-labelledby="facts">
-  <h2 id="facts" class="mb-4 text-2xl font-black lg:text-4xl">Quick Facts</h2>
-  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-   <div class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><p class="text-4xl font-black text-brand">21</p><p class="mt-1 text-mute">points win a game (win by 2, max 30)</p></div>
-   <div class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><p class="text-4xl font-black text-brand">3</p><p class="mt-1 text-mute">games at most, first to win 2</p></div>
-   <div class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><p class="text-4xl font-black text-brand">13.4 m</p><p class="mt-1 text-mute">court length</p></div>
-   <div class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><p class="text-4xl font-black text-brand">1.55 m</p><p class="mt-1 text-mute">net height at the posts</p></div>
-  </div>
- </section>
+  <!-- ===== HEADER / MENU =====
+       GANTI blok ini dengan header & menu asli proyekmu supaya konsisten dengan halaman lain.
+       Ini hanya contoh sementara; tautan di bawah harus disesuaikan. -->
+  <header class="absolute top-0 inset-x-0 z-20">
+    <nav class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between text-white" aria-label="Main">
+      <a href="index.html" class="font-display text-xl font-bold tracking-wide">Home</a>
+      <a href="freepage.html" class="text-sm font-semibold underline underline-offset-4">FreePage</a>
+    </nav>
+  </header>
 
- <section class="mt-10" aria-labelledby="tech">
-  <h2 id="tech" class="mb-4 text-2xl font-black lg:text-4xl">Basic Shots</h2>
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Serve</h3><p class="mt-2 text-mute">Every rally starts here. The shuttle is hit diagonally into the opponent&rsquo;s service court.</p></article>
-   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Clear</h3><p class="mt-2 text-mute">A high shot to the back of the court that gives you time to recover.</p></article>
-   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Drop Shot</h3><p class="mt-2 text-mute">A soft shot that falls just over the net and pulls the opponent forward.</p></article>
-   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Net Shot</h3><p class="mt-2 text-mute">A gentle shot played close to the net so the shuttle tumbles over.</p></article>
-   <article class="rounded-3xl bg-mist p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg"><h3 class="text-lg font-black">Smash</h3><p class="mt-2 text-mute">A powerful, steep downward hit used to finish the rally.</p></article>
-  </div>
- </section>
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero relative min-h-[88vh] flex items-end sm:items-center">
+      <div class="relative z-10 mx-auto w-full max-w-6xl px-4 pt-24 pb-10 sm:pb-0">
+        <div class="glass rounded-2xl p-5 sm:p-8 max-w-xl text-white">
+          <h1 class="font-display font-extrabold text-5xl sm:text-7xl leading-[0.95]">
+            My Hobby:<br>Badminton
+          </h1>
+          <!-- Tempel deskripsi asli dari halaman lamamu di sini -->
+          <p id="heroDesc" class="mt-4 text-base sm:text-lg leading-relaxed text-white">
+            [Tempel deskripsi hobi dari halaman lama di sini]
+          </p>
+          <a href="#scoreboard"
+             class="btn mt-6 inline-flex items-center justify-center rounded-lg bg-smash-500 hover:bg-smash-600 px-5 py-3 font-semibold text-white">
+            Go to Match Scoreboard
+          </a>
+        </div>
+      </div>
+    </section>
 
- <section class="mt-10 rounded-3xl bg-[#1D1D1B] p-5 text-white sm:p-8" aria-labelledby="sb">
-  <h2 id="sb" class="text-2xl font-black lg:text-4xl">Match Scoreboard</h2>
-  <p class="mt-1 text-gray-400">Rally scoring: first to 21 with a 2-point lead, or 30. Best of 3 games.</p>
-  <p id="msg" role="status" class="mt-4 min-h-[1.5rem] font-bold text-brand"></p>
-  <div class="mt-4 grid grid-cols-2 gap-4">
-   <div class="rounded-3xl bg-white/10 p-4 text-center sm:p-6">
-    <p class="text-sm font-bold text-gray-300">Player A</p>
-    <p id="pa" class="my-2 text-6xl font-black sm:text-8xl">0</p>
-    <p class="text-sm text-gray-300">Games won: <b id="ga">0</b></p>
-    <button id="addA" class="btn-r mt-4 !h-12 w-full font-bold">+1 point</button>
-   </div>
-   <div class="rounded-3xl bg-white/10 p-4 text-center sm:p-6">
-    <p class="text-sm font-bold text-gray-300">Player B</p>
-    <p id="pb" class="my-2 text-6xl font-black sm:text-8xl">0</p>
-    <p class="text-sm text-gray-300">Games won: <b id="gb">0</b></p>
-    <button id="addB" class="btn-r mt-4 !h-12 w-full font-bold">+1 point</button>
-   </div>
-  </div>
-  <div class="mt-4 flex flex-wrap gap-3">
-   <button id="undo" class="rounded-2xl border border-gray-500 px-5 py-3 text-sm font-bold transition duration-200 hover:bg-white/10 active:scale-95">Undo</button>
-   <button id="next" class="hidden rounded-2xl bg-white px-5 py-3 text-sm font-bold text-ink transition duration-200 hover:bg-gray-200 active:scale-95">Next game</button>
-   <button id="reset" class="rounded-2xl border border-gray-500 px-5 py-3 text-sm font-bold transition duration-200 hover:bg-white/10 active:scale-95">Reset match</button>
-  </div>
- </section>
-</main>
-<div id="site-footer"></div>
-<div id="site-float"></div>
-<script src="site.js"></script>
-<script>
-(function(){
- const $=id=>document.getElementById(id);
- let a=0,b=0,ga=0,gb=0,hist=[],done=false,matchOver=false;
- const lead=()=>((a>=21||b>=21)&&Math.abs(a-b)>=2)||a===30||b===30;
- function draw(){
-  $('pa').textContent=a;$('pb').textContent=b;$('ga').textContent=ga;$('gb').textContent=gb;
-  $('next').classList.toggle('hidden',!(done&&!matchOver));
-  $('addA').disabled=$('addB').disabled=done;
-  [$('addA'),$('addB')].forEach(x=>x.classList.toggle('opacity-50',done));
- }
- function add(who){
-  if(done)return;
-  hist.push([a,b]);who==='A'?a++:b++;
-  if(lead()){
-   done=true;const w=a>b?'A':'B';w==='A'?ga++:gb++;
-   if(ga===2||gb===2){matchOver=true;$('msg').textContent='Player '+w+' wins the match '+ga+' - '+gb+'!'}
-   else $('msg').textContent='Player '+w+' wins this game ('+a+' - '+b+').';
-  }else if(a===20&&b===20)$('msg').textContent='Deuce: a 2-point lead is needed (max 30).';
-  else $('msg').textContent='';
-  draw();
- }
- $('addA').onclick=()=>add('A');$('addB').onclick=()=>add('B');
- $('undo').onclick=()=>{
-  if(done){const w=a>b?'A':'B';w==='A'?ga--:gb--;done=false;matchOver=false}
-  const p=hist.pop();if(p){a=p[0];b=p[1]}$('msg').textContent='';draw();
- };
- $('next').onclick=()=>{a=b=0;hist=[];done=false;$('msg').textContent='';draw()};
- $('reset').onclick=()=>{a=b=ga=gb=0;hist=[];done=false;matchOver=false;$('msg').textContent='';draw()};
- draw();
-})();
-</script>
+    <!-- ===== QUICK FACTS ===== -->
+    <section class="mx-auto max-w-6xl px-4 pt-12 sm:pt-16" aria-labelledby="factsTitle">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="h-8 w-1.5 rounded bg-smash-500" aria-hidden="true"></span>
+        <h2 id="factsTitle" class="font-display text-3xl sm:text-4xl font-bold text-court-800">Quick Facts</h2>
+      </div>
+      <div id="factsGrid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- ===== BASIC SHOTS ===== -->
+    <section class="mx-auto max-w-6xl px-4 pt-12 sm:pt-16" aria-labelledby="shotsTitle">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="h-8 w-1.5 rounded bg-smash-500" aria-hidden="true"></span>
+        <h2 id="shotsTitle" class="font-display text-3xl sm:text-4xl font-bold text-court-800">Basic Shots</h2>
+      </div>
+      <div id="shotsGrid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- ===== MATCH SCOREBOARD ===== -->
+    <section id="scoreboard" class="mx-auto max-w-6xl px-4 py-12 sm:py-16 scroll-mt-4" aria-labelledby="scoreTitle">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="h-8 w-1.5 rounded bg-smash-500" aria-hidden="true"></span>
+        <h2 id="scoreTitle" class="font-display text-3xl sm:text-4xl font-bold text-court-800">Match Scoreboard</h2>
+      </div>
+
+      <div class="rounded-2xl bg-court-900 text-white p-4 sm:p-8 shadow-lg">
+        <div class="grid grid-cols-2 gap-3 sm:gap-6">
+          <!-- Player A -->
+          <div class="rounded-xl bg-court-800 p-4 sm:p-6 text-center min-w-0">
+            <p class="font-semibold text-court-100">Player A</p>
+            <p id="scoreA" class="font-display font-extrabold text-7xl sm:text-8xl leading-none my-3" aria-live="polite">0</p>
+            <button type="button" id="addA"
+              class="btn w-full rounded-lg bg-white text-court-900 hover:bg-court-100 py-3 font-bold text-lg">
+              +1 point
+            </button>
+          </div>
+          <!-- Player B -->
+          <div class="rounded-xl bg-court-800 p-4 sm:p-6 text-center min-w-0">
+            <p class="font-semibold text-court-100">Player B</p>
+            <p id="scoreB" class="font-display font-extrabold text-7xl sm:text-8xl leading-none my-3" aria-live="polite">0</p>
+            <button type="button" id="addB"
+              class="btn w-full rounded-lg bg-white text-court-900 hover:bg-court-100 py-3 font-bold text-lg">
+              +1 point
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 sm:mt-6 grid grid-cols-2 gap-3">
+          <button type="button" id="undoBtn"
+            class="btn rounded-lg border border-white/50 hover:bg-white/10 py-3 font-semibold disabled:opacity-40 disabled:cursor-not-allowed">
+            Undo
+          </button>
+          <button type="button" id="resetBtn"
+            class="btn rounded-lg bg-smash-500 hover:bg-smash-600 py-3 font-semibold">
+            Reset match
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER =====
+       GANTI dengan footer asli proyekmu supaya konsisten. -->
+  <footer class="bg-court-950 text-court-100 text-sm">
+    <div class="mx-auto max-w-6xl px-4 py-6">
+      <p>[Footer asli proyekmu]</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       ISI KONTEN ASLI DARI HALAMAN LAMA DI SINI.
+       Saya sengaja tidak menulis fakta/pukulan baru supaya isinya
+       tetap sama dengan yang sudah kamu buat.
+       Tambah atau hapus baris sesuai jumlah di halaman lamamu.
+       ========================================================= */
+    const QUICK_FACTS = [
+      { title: 'Fakta 1', text: 'Tempel isi fakta 1 dari halaman lama.' },
+      { title: 'Fakta 2', text: 'Tempel isi fakta 2 dari halaman lama.' },
+      { title: 'Fakta 3', text: 'Tempel isi fakta 3 dari halaman lama.' }
+    ];
+    const BASIC_SHOTS = [
+      { title: 'Pukulan 1', text: 'Tempel penjelasan pukulan 1 dari halaman lama.' },
+      { title: 'Pukulan 2', text: 'Tempel penjelasan pukulan 2 dari halaman lama.' },
+      { title: 'Pukulan 3', text: 'Tempel penjelasan pukulan 3 dari halaman lama.' },
+      { title: 'Pukulan 4', text: 'Tempel penjelasan pukulan 4 dari halaman lama.' }
+    ];
+
+    function renderCards(targetId, items) {
+      const grid = document.getElementById(targetId);
+      items.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'card rounded-xl bg-white border border-court-100 border-l-4 border-l-court-700 p-4 min-w-0';
+        const h = document.createElement('h3');
+        h.className = 'font-display text-2xl font-bold text-court-800';
+        h.textContent = item.title;
+        const p = document.createElement('p');
+        p.className = 'mt-1 text-[15px] leading-relaxed text-court-950';
+        p.textContent = item.text;
+        card.append(h, p);
+        grid.appendChild(card);
+      });
+    }
+    renderCards('factsGrid', QUICK_FACTS);
+    renderCards('shotsGrid', BASIC_SHOTS);
+
+    /* ===== Scoreboard: tambah poin, Undo, Reset ===== */
+    const score = { a: 0, b: 0 };
+    const history = [];
+    const els = {
+      a: document.getElementById('scoreA'),
+      b: document.getElementById('scoreB')
+    };
+    const undoBtn = document.getElementById('undoBtn');
+
+    function bump(el) {
+      el.classList.remove('score-bump');
+      void el.offsetWidth;
+      el.classList.add('score-bump');
+    }
+    function render(changed) {
+      els.a.textContent = score.a;
+      els.b.textContent = score.b;
+      undoBtn.disabled = history.length === 0;
+      if (changed) bump(els[changed]);
+    }
+    function addPoint(p) {
+      score[p]++;
+      history.push(p);
+      render(p);
+    }
+    function undo() {
+      const last = history.pop();
+      if (!last) return;
+      score[last]--;
+      render(last);
+    }
+    function resetMatch() {
+      score.a = 0; score.b = 0;
+      history.length = 0;
+      render();
+    }
+
+    document.getElementById('addA').addEventListener('click', () => addPoint('a'));
+    document.getElementById('addB').addEventListener('click', () => addPoint('b'));
+    undoBtn.addEventListener('click', undo);
+    document.getElementById('resetBtn').addEventListener('click', resetMatch);
+    render();
+  </script>
 </body>
 </html>

@@ -13,14 +13,16 @@
 <body class="bg-white font-sans text-ink antialiased">
 <div id="site-header"></div>
 
-<main class="mx-auto max-w-[1700px] px-3 py-6 lg:px-14 lg:py-10">
- <section class="rounded-3xl bg-gradient-to-br from-gray-800 to-brand-dark px-6 py-10 text-white lg:px-14 lg:py-16">
+<div class="reg-wrap relative isolate">
+<div class="reg-bg" aria-hidden="true"></div>
+<main class="relative mx-auto max-w-[1700px] px-3 py-6 lg:px-14 lg:py-10">
+ <section class="rounded-3xl bg-black/30 px-6 py-10 text-white backdrop-blur-sm [text-shadow:0_2px_12px_rgba(0,0,0,.45)] lg:px-14 lg:py-16">
   <p class="mb-2 text-base lg:text-2xl"><span class="text-brand">#</span>ContactUs</p>
   <h1 class="text-4xl font-black leading-tight lg:text-7xl">Student Registration</h1>
   <p class="mt-4 max-w-xl text-gray-200">Fill in the form below. This is a demonstration form: use fictional sample data. Nothing you type is sent or stored.</p>
  </section>
 
- <section class="mx-auto mt-8 max-w-3xl rounded-3xl bg-mist p-5 sm:p-8" aria-labelledby="form-title">
+ <section class="mx-auto mt-8 max-w-3xl rounded-3xl bg-white/95 p-5 shadow-2xl backdrop-blur-sm sm:p-8" aria-labelledby="form-title">
   <h2 id="form-title" class="mb-6 text-2xl font-black lg:text-3xl">Registration Form</h2>
   <div id="summary" role="alert" class="mb-6 hidden rounded-2xl border border-red-300 bg-red-50 p-4 text-sm font-bold text-red-700"></div>
   <div id="success" role="status" class="mb-6 hidden rounded-2xl border border-green-300 bg-green-50 p-4 text-sm font-bold text-green-700"></div>
@@ -84,7 +86,10 @@
   </form>
  </section>
 </main>
+</div>
 <style>
+.reg-bg{position:absolute;inset:0;z-index:-1;background-color:#101828;background-image:linear-gradient(180deg,rgba(16,24,40,.80) 0%,rgba(16,24,40,.58) 45%,rgba(16,24,40,.78) 100%),url('images/registrasi.webp');background-size:cover;background-position:70% 35%;background-repeat:no-repeat}
+@media(min-width:1024px){.reg-bg{background-position:center 30%}}
 .fld{width:100%;height:48px;border:1px solid #D0D5DD;border-radius:1rem;background:#fff;padding:0 16px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
 .fld:hover{border-color:#98A2B3}
 .fld:focus{border-color:#E42313;box-shadow:0 0 0 4px #FCE7E5}

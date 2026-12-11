@@ -13,60 +13,110 @@
 <body class="bg-white font-sans text-ink antialiased">
 <div id="site-header"></div>
 
-<main class="mx-auto max-w-[1700px] px-3 py-6 lg:px-14 lg:py-10">
- <section class="rounded-3xl bg-gradient-to-br from-gray-800 to-brand-dark px-6 py-10 text-white lg:px-14 lg:py-16">
-  <p class="mb-2 text-base lg:text-2xl"><span class="text-brand">#</span>Biodata</p>
-  <h1 class="text-4xl font-black leading-tight lg:text-7xl">About Me</h1>
-  <p class="mt-4 max-w-xl text-gray-200">A short introduction to the student behind this project.</p>
+<main class="mx-auto max-w-[1700px] px-3 pb-28 pt-6 lg:px-14 lg:pb-14 lg:pt-10">
+
+ <!-- Pembuka -->
+ <section class="mx-auto max-w-6xl px-1" aria-labelledby="about-title">
+  <p class="text-base text-mute lg:text-xl"><span class="font-bold text-brand">#</span>Biodata</p>
+  <h1 id="about-title" class="mt-1 text-4xl font-black leading-tight lg:text-5xl">About Me</h1>
+  <p class="mt-3 max-w-2xl text-lg leading-8 text-mute">Informatics Engineering student at the Faculty of Information Technology, with basic skills in web development and Java, who enjoys badminton.</p>
+  <div class="mt-5 h-1 w-16 rounded-full bg-brand" aria-hidden="true"></div>
  </section>
 
- <section class="mt-8 grid gap-6 lg:grid-cols-[1fr_2fr]" aria-label="Personal information">
-  <div class="overflow-hidden rounded-3xl bg-mist">
-   <div class="aspect-[3/4] w-full bg-gradient-to-br from-gray-700 to-brand-dark">
-    <img src="images/foto-saya.jpg" alt="Photo of Friendly Harold Panjaitan" class="h-full w-full object-cover object-top" onerror="this.style.display='none'">
-   </div>
-   <div class="p-5">
-    <h2 class="text-2xl font-black">Friendly Harold Panjaitan</h2>
-    <p class="text-mute">Informatics Engineering student</p>
-   </div>
-  </div>
-
-  <div class="flex flex-col gap-6">
-   <div class="rounded-3xl bg-mist p-5 sm:p-8">
-    <h2 class="mb-5 text-2xl font-black lg:text-3xl">Personal Information</h2>
-    <dl class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-     <div><dt class="text-sm font-bold text-mute">Name</dt><dd class="text-lg font-bold">Friendly Harold Panjaitan</dd></div>
-     <div><dt class="text-sm font-bold text-mute">Student ID (NIM)</dt><dd class="text-lg font-bold">2581027</dd></div>
-     <div><dt class="text-sm font-bold text-mute">Faculty</dt><dd class="text-lg font-bold">Faculty of Information Technology</dd></div>
-     <div><dt class="text-sm font-bold text-mute">Study Program</dt><dd class="text-lg font-bold">Informatics Engineering</dd></div>
-     <div class="sm:col-span-2"><dt class="text-sm font-bold text-mute">Hobbies</dt><dd class="mt-1 flex flex-wrap gap-2"><span class="rounded-3xl bg-brand-soft px-4 py-1 font-bold text-brand">Badminton</span></dd></div>
-    </dl>
-   </div>
-
-   <div class="rounded-3xl bg-mist p-5 sm:p-8">
-    <h2 class="mb-5 text-2xl font-black lg:text-3xl">Skills</h2>
-    <div class="grid gap-4 sm:grid-cols-2">
-     <article class="rounded-2xl bg-white p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-      <h3 class="text-lg font-black">Web Development <span class="text-brand">&middot; Basic</span></h3>
-      <p class="mt-2 leading-relaxed text-mute">Basic knowledge of web development using HTML, CSS, and JavaScript.</p>
-     </article>
-     <article class="rounded-2xl bg-white p-5 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-      <h3 class="text-lg font-black">Java Programming <span class="text-brand">&middot; Basic</span></h3>
-      <p class="mt-2 leading-relaxed text-mute">Understanding of Java fundamentals, including variables, data types, conditional statements, loops, and methods.</p>
-     </article>
+ <!-- Profil utama -->
+ <section class="mx-auto mt-8 max-w-6xl overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm" aria-label="Profile">
+  <div class="grid md:grid-cols-[17rem_1fr] lg:grid-cols-[21rem_1fr]">
+   <div class="p-6 md:bg-mist md:p-8">
+    <div class="relative aspect-[4/5] w-40 overflow-hidden rounded-2xl bg-brand-soft shadow-md ring-4 ring-white md:w-full">
+     <span class="absolute inset-0 flex items-center justify-center text-6xl font-black text-brand" aria-hidden="true">FH</span>
+     <img src="images/foto-saya.jpg" alt="Photo of Friendly Harold Panjaitan" class="relative h-full w-full object-cover object-top" onerror="this.style.display='none'">
     </div>
    </div>
+   <div class="flex flex-col justify-center px-6 pb-8 md:p-10">
+    <h2 class="text-3xl font-black leading-tight lg:text-4xl">Friendly Harold Panjaitan</h2>
+    <p class="mt-1 text-lg font-bold text-brand">Informatics Engineering</p>
+    <p class="mt-4 max-w-xl text-lg leading-8 text-mute">Student at the Faculty of Information Technology. I have basic skills in web development and Java, and my hobby is badminton. This website is my final project for the Web 1 class.</p>
+   </div>
   </div>
  </section>
 
- <section class="mt-6 rounded-3xl bg-[#1D1D1B] p-6 text-white sm:p-10" aria-labelledby="testi">
-  <h2 id="testi" class="text-2xl font-black lg:text-3xl">Testimonial</h2>
-  <p class="mt-1 text-sm text-gray-400">My experience in the Web 1 class</p>
-  <blockquote class="mt-6 max-w-3xl border-l-4 border-brand pl-5 text-lg leading-8 text-gray-100">
-   Looking back on my Web 1 class, I regret not following the lessons properly. Because of that, I struggled at the end of the semester to finish my exam, my final project, and my other assignments. I hope I can care more about my future than about short-term pleasures, and be a more disciplined student from now on.
-  </blockquote>
+ <!-- Informasi pribadi -->
+ <section class="mx-auto mt-10 max-w-6xl" aria-labelledby="info-title">
+  <h2 id="info-title" class="flex items-center gap-3 text-2xl font-black lg:text-3xl"><span class="h-6 w-1.5 rounded-full bg-brand" aria-hidden="true"></span>Personal Information</h2>
+  <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+   <div class="rounded-2xl border border-gray-200 bg-white p-5">
+    <dt class="text-xs font-bold uppercase tracking-wider text-mute">Student ID (NIM)</dt>
+    <dd class="mt-1 text-lg font-bold leading-snug">2581027</dd>
+   </div>
+   <div class="rounded-2xl border border-gray-200 bg-white p-5">
+    <dt class="text-xs font-bold uppercase tracking-wider text-mute">Faculty</dt>
+    <dd class="mt-1 text-lg font-bold leading-snug">Faculty of Information Technology</dd>
+   </div>
+   <div class="rounded-2xl border border-gray-200 bg-white p-5">
+    <dt class="text-xs font-bold uppercase tracking-wider text-mute">Study Program</dt>
+    <dd class="mt-1 text-lg font-bold leading-snug">Informatics Engineering</dd>
+   </div>
+   <div class="rounded-2xl border border-gray-200 bg-white p-5">
+    <dt class="text-xs font-bold uppercase tracking-wider text-mute">Hobbies</dt>
+    <dd class="mt-2 flex flex-wrap gap-2"><span class="rounded-full bg-brand-soft px-4 py-1 text-base font-bold text-brand">Badminton</span></dd>
+   </div>
+  </dl>
  </section>
+
+ <!-- Skills -->
+ <section class="mx-auto mt-10 max-w-6xl" aria-labelledby="skills-title">
+  <h2 id="skills-title" class="flex items-center gap-3 text-2xl font-black lg:text-3xl"><span class="h-6 w-1.5 rounded-full bg-brand" aria-hidden="true"></span>Skills</h2>
+  <div class="mt-4 grid gap-4 md:grid-cols-2">
+   <article class="rounded-2xl border border-gray-200 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+     <h3 class="text-xl font-black">Web Development</h3>
+     <span class="rounded-full bg-brand-soft px-3 py-1 text-xs font-black uppercase tracking-wide text-brand">Basic</span>
+    </div>
+    <p class="mt-3 leading-7 text-mute">Basic knowledge of web development using HTML, CSS, and JavaScript.</p>
+    <ul class="mt-4 flex flex-wrap gap-2" aria-label="Web development topics">
+     <li class="rounded-full bg-mist px-3 py-1 text-sm font-bold">HTML</li>
+     <li class="rounded-full bg-mist px-3 py-1 text-sm font-bold">CSS</li>
+     <li class="rounded-full bg-mist px-3 py-1 text-sm font-bold">JavaScript</li>
+    </ul>
+   </article>
+   <article class="rounded-2xl border border-gray-200 bg-white p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+     <h3 class="text-xl font-black">Java Programming</h3>
+     <span class="rounded-full bg-brand-soft px-3 py-1 text-xs font-black uppercase tracking-wide text-brand">Basic</span>
+    </div>
+    <p class="mt-3 leading-7 text-mute">Understanding of Java fundamentals, including variables, data types, conditional statements, loops, and methods.</p>
+    <ul class="mt-4 flex flex-wrap gap-2" aria-label="Java topics">
+     <li class="rounded-full bg-mist px-3 py-1 text-sm font-bold">Variables</li>
+     <li class="rounded-full bg-mist px-3 py-1 text-sm font-bold">Data types</li>
+     <li class="rounded-full bg-mist px-3 py-1 text-sm font-bold">Conditional statements</li>
+     <li class="rounded-full bg-mist px-3 py-1 text-sm font-bold">Loops</li>
+     <li class="rounded-full bg-mist px-3 py-1 text-sm font-bold">Methods</li>
+    </ul>
+   </article>
+  </div>
+ </section>
+
+ <!-- Testimoni -->
+ <section class="mx-auto mt-10 max-w-6xl rounded-3xl bg-mist p-6 sm:p-10" aria-labelledby="testi">
+  <h2 id="testi" class="flex items-center gap-3 text-2xl font-black lg:text-3xl"><span class="h-6 w-1.5 rounded-full bg-brand" aria-hidden="true"></span>Testimonial</h2>
+  <p class="mt-2 text-sm font-bold text-mute">My experience in the Web 1 class</p>
+  <figure class="mt-6 border-l-4 border-brand pl-5 sm:pl-8">
+   <blockquote class="max-w-[65ch] space-y-4 text-lg leading-8 text-ink">
+    <p>Looking back on my Web 1 class, I regret not following the lessons properly. Because of that, I struggled at the end of the semester to finish my exam, my final project, and my other assignments.</p>
+    <p>I hope I can care more about my future than about short-term pleasures, and be a more disciplined student from now on.</p>
+   </blockquote>
+   <figcaption class="mt-5 text-sm font-bold text-mute">&mdash; Friendly Harold Panjaitan</figcaption>
+  </figure>
+ </section>
+
 </main>
+<style>
+@media(max-width:639px){
+ #fl{gap:.5rem;bottom:12px;right:12px}
+ #fl .fab{height:40px;width:40px;border-radius:.75rem;opacity:.95}
+ #fl #up{border-radius:9999px}
+}
+</style>
 <div id="site-footer"></div>
 <div id="site-float"></div>
 <script src="site.js"></script>
